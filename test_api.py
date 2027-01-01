@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from app import app
 
 client = TestClient(app)
-EXAMPLES = json.loads((Path(__file__).parents[1] / "artifacts" / "examples.json").read_text())
+EXAMPLES = json.loads((Path(__file__).parent / "examples.json").read_text())
 
 
 def test_health():
