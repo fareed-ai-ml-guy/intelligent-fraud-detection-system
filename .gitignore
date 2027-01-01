@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Environments
+.venv/
+venv/
+.env
+
+# Testing
+.pytest_cache/
+.coverage
+
+# Model artifacts
+*.joblib
+*.pkl
+
+# System files
+.DS_Store
