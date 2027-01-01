@@ -192,26 +192,34 @@ Download the trained model.
 
 1. Clone the repository
 
-```bash 
+```bash
 git clone https://github.com/fareed-ai-ml-guy/intelligent-fraud-detection-system.git
 cd intelligent-fraud-detection-system
+```
 
 2. Install dependencies
 
+```bash
 pip install -r requirements.txt
+```
 
 3. Download the trained model
 
+```bash
 mkdir -p artifacts
 curl -fL "https://github.com/fareed-ai-ml-guy/intelligent-fraud-detection-system/releases/download/v1.0.0/model.joblib" -o artifacts/model.joblib
+```
 
 4. Run automated tests
 
+```bash
 pytest -q
+```
 
 5. Start the API
 
-uvicorn app:app --reload 
+```bash
+uvicorn app:app --reload
 ```
 
 Open the interactive documentation:
@@ -219,10 +227,10 @@ Open the interactive documentation:
 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
 6. Run the dashboard
+
 ```bash
 streamlit run dashboard.py
 ```
-
 ⸻
 
 ## Limitations & Responsible Use
