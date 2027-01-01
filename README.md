@@ -15,6 +15,7 @@ This is an engineering portfolio demonstration, not a production-ready banking f
 |---|---|
 | Live API | [Open API](https://intelligent-fraud-detection-system-llo5.onrender.com) |
 | API Health Check | [Check API Health](https://intelligent-fraud-detection-system-llo5.onrender.com/health) |
+| Live Dashboard | [Open Fraud Detection Dashboard](https://fraud-detection-dashboard-bk97.onrender.com) |
 | Interactive API Documentation | [Explore Swagger UI](https://intelligent-fraud-detection-system-llo5.onrender.com/docs) |
 | Prometheus Metrics | [View Live Metrics](https://intelligent-fraud-detection-system-llo5.onrender.com/metrics) |
 | GitHub Repository | [View Source Code](https://github.com/fareed-ai-ml-guy/intelligent-fraud-detection-system) |
