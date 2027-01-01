@@ -64,3 +64,16 @@ docker run --rm -p 8000:8000 intelligent-fraud-detection
 - The API has no authentication, authorisation, rate limiting or payment-provider integration.
 - The review/block thresholds depend on an illustrative cost assumption and need business validation.
 - Monitor data quality, score drift, fraud prevalence and delayed-label performance before considering operational use.
+
+## CI/CD Pipeline
+
+This project uses GitHub Actions for continuous integration and Render for cloud deployment.
+
+- Automated dependency installation
+- Model artifact retrieval
+- Automated API tests
+- Deployment after successful CI checks
+
+**Deployment Status:** Live
+**API Health:** https://intelligent-fraud-detection-system-llo5.onrender.com/health
+**API Documentation:** https://intelligent-fraud-detection-system-llo5.onrender.com/docs
