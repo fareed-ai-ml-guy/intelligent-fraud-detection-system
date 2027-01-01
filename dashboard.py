@@ -7,7 +7,7 @@ import streamlit as st
 
 from features import score
 
-ART = Path(__file__).parent / "artifacts"
+ART = Path(__file__).parent
 
 
 @st.cache_resource
