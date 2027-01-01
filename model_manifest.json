@@ -1,0 +1,16 @@
+{
+  "file": "model.joblib",
+  "size_bytes": 40550590,
+  "sha256": "73c2250863948acd20f774d8e5a73853d18a3990ac9c5c3486735b75228ee662",
+  "model": "LightGBM",
+  "features": 398,
+  "raw_columns": 433,
+  "thresholds": {
+    "review": 0.005,
+    "block": 0.5839112487797696
+  },
+  "serialization_compatibility": {
+    "scikit_learn": "1.6.1",
+    "lightgbm": "4.6.0"
+  }
+}

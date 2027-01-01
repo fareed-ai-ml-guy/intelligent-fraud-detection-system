@@ -1,0 +1,23 @@
+[
+  {
+    "TransactionDT": 15000000,
+    "TransactionAmt": 250.0,
+    "ProductCD": "C",
+    "card1": 1234,
+    "card4": "visa",
+    "card6": "credit",
+    "P_emaildomain": "outlook.com",
+    "R_emaildomain": "outlook.com",
+    "DeviceType": "mobile"
+  },
+  {
+    "TransactionDT": 15040000,
+    "TransactionAmt": 49.0,
+    "ProductCD": "W",
+    "card1": 5678,
+    "addr1": 299.0,
+    "card4": "visa",
+    "card6": "debit",
+    "P_emaildomain": "gmail.com"
+  }
+]

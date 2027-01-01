@@ -1,0 +1,3 @@
+The trained model bundle is not included in this reconstructed source archive.
+Copy the original Kaggle output file fraud_project/artifacts/model.joblib here.
+The bundle contains the fitted FraudPreprocessor, LightGBM model, thresholds and metadata.
