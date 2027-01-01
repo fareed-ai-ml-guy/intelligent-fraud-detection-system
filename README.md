@@ -2,18 +2,20 @@ Intelligent Financial Fraud Detection System
 
 An end-to-end Machine Learning Engineering project built using the IEEE-CIS Fraud Detection dataset. The system uses LightGBM to estimate transaction fraud risk and assigns one of three decisions: Approve, Review, or Block.
 
-The project demonstrates a complete ML engineering workflow, from model development and explainability to API development, automated testing, Docker containerisation, CI/CD, cloud deployment and monitoring.
+This project demonstrates a complete ML engineering workflow, from data preprocessing and model evaluation to explainability, API development, automated testing, Docker containerisation, CI/CD, cloud deployment, and monitoring.
 
-Status: Core implementation completed. API deployed and accessible online. This is an engineering portfolio demonstration, not a production-ready banking control.
+Project status: Core implementation completed and API deployed.
+
+This is an engineering portfolio demonstration, not a production-ready banking control.
 
 Live Demo
 
 Resource	Link
 API Health Check	Open Health Endpoint
-Interactive API Documentation	Explore API with Swagger
+Interactive API Documentation	Explore Swagger UI
 Prometheus Metrics	View Live Metrics
 GitHub Actions	View CI/CD Workflows
-Model Release	Download Model Artifact
+Trained Model	Download Model Artifact
 
 Model Performance
 
@@ -47,12 +49,12 @@ Engineering Workflow
 1. Data Processing: Reusable preprocessing pipeline for transaction and identity features.
 2. Model Development: Comparison of candidate models and selection of LightGBM.
 3. Explainability: SHAP-based feature contribution explanations.
-4. Decision Engine: Configurable thresholds for approve, review and block decisions.
+4. Decision Engine: Configurable thresholds for approve, review, and block decisions.
 5. API Development: FastAPI endpoints for health checks and transaction predictions.
 6. Containerisation: Docker configuration for reproducible application deployment.
 7. Automated Testing: API tests executed through GitHub Actions.
 8. CI/CD: Render deployment configured to follow successful CI checks.
-9. Monitoring: Prometheus-compatible metrics for request volume, latency and prediction decisions.
+9. Monitoring: Prometheus-compatible metrics for request volume, latency, and prediction decisions.
 
 Technology Stack
 
@@ -69,13 +71,14 @@ Technology Stack
 
 API Usage
 
-The prediction service exposes:
+The prediction service exposes the following endpoints:
 
-* GET /health — application and model health information.
-* POST /predict — transaction fraud scoring and decision.
-* GET /metrics — Prometheus-compatible application metrics.
+Method	Endpoint	Purpose
+GET	/health	Application and model health information
+POST	/predict	Transaction fraud scoring and decision
+GET	/metrics	Prometheus-compatible application metrics
 
-Example request:
+Example Request
 
 {
   "TransactionDT": 86400,
@@ -86,7 +89,9 @@ Example request:
   "P_emaildomain": "gmail.com"
 }
 
-Example response structure (illustrative):
+Example Response
+
+Illustrative response structure:
 
 {
   "fraud_probability": 0.15,
@@ -105,7 +110,7 @@ The API exposes a Prometheus-compatible /metrics endpoint.
 Tracked metrics include:
 
 Metric	Purpose
-fraud_api_requests_total	Counts requests by method, endpoint and HTTP status
+fraud_api_requests_total	Counts requests by method, endpoint, and HTTP status
 fraud_api_request_duration_seconds	Tracks request processing latency
 fraud_predictions_total	Counts predictions by decision
 
@@ -128,16 +133,21 @@ View GitHub Actions
 
 Repository Structure
 
-File	Description
-app.py	FastAPI application, prediction and monitoring endpoints
-features.py	Preprocessing, scoring and decision logic
-dashboard.py	Streamlit dashboard application
-test_api.py	Automated API tests
-Dockerfile	Container build instructions
-requirements.txt	Python dependencies
-model_manifest.json	Model artifact metadata
-examples.json	Synthetic example requests
-.github/workflows/ci.yml	GitHub Actions CI workflow
+intelligent-fraud-detection-system/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── app.py
+├── features.py
+├── dashboard.py
+├── test_api.py
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
+├── requirements.txt
+├── model_manifest.json
+├── examples.json
+└── README.md
 
 The trained model is distributed through the GitHub Release, rather than committed as a large binary in the source tree.
 
@@ -157,7 +167,7 @@ Download the trained model artifact:
 mkdir -p artifacts
 curl -fL "https://github.com/fareed-ai-ml-guy/intelligent-fraud-detection-system/releases/download/v1.0.0/model.joblib" -o artifacts/model.joblib
 
-Run the automated tests:
+Run automated tests:
 
 pytest -q
 
@@ -175,9 +185,9 @@ Limitations and Responsible Use
 
 * Sparse transaction requests may provide less informative predictions than complete records.
 * SHAP explanations describe model behaviour; they do not establish the cause of fraud.
-* The API does not currently implement authentication, authorisation or rate limiting.
+* The API does not currently implement authentication, authorisation, or rate limiting.
 * Decision thresholds require validation against real operational costs and business requirements.
-* Production adoption would require secure feature pipelines, data drift monitoring, security controls and delayed-label evaluation.
+* Production adoption would require secure feature pipelines, data drift monitoring, security controls, and delayed-label evaluation.
 * This project is an educational and engineering demonstration, not a replacement for financial institution fraud controls.
 
 Author
