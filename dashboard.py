@@ -12,7 +12,7 @@ ART = Path(__file__).parent
 
 @st.cache_resource
 def load():
-    return joblib.load(ART / "model.joblib"), json.loads((ART / "examples.json").read_text())
+    return joblib.load(ART / "artifacts" / "model.joblib"), json.loads((ART / "examples.json").read_text())
 
 
 bundle, examples = load()
