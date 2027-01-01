@@ -4,7 +4,7 @@ An end-to-end Machine Learning Engineering project built with the IEEE-CIS Fraud
 
 This project demonstrates an end-to-end ML engineering workflow, covering reusable preprocessing, model evaluation, explainability, API development, automated testing, Docker containerisation, CI/CD, cloud deployment, and application monitoring.
 
-Project Status: Core implementation completed and API deployed.
+Project Status: Core implementation completed, with the API and interactive dashboard deployed and tested.
 
 This is an engineering portfolio demonstration, not a production-ready banking fraud control system.
 
