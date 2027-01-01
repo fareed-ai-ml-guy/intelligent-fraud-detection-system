@@ -1,63 +1,79 @@
 Intelligent Financial Fraud Detection System
 
-An end-to-end Machine Learning Engineering project built using the IEEE-CIS Fraud Detection dataset. The system uses LightGBM to estimate transaction fraud risk and assigns one of three operational decisions: Approve, Review, or Block.
+An end-to-end Machine Learning Engineering project built using the IEEE-CIS Fraud Detection dataset. The system uses LightGBM to estimate transaction fraud risk and assigns one of three decisions: Approve, Review, or Block.
 
-This project demonstrates the development, testing, containerisation, deployment and monitoring of a machine learning API.
+The project demonstrates a complete ML engineering workflow, from model development and explainability to API development, automated testing, Docker containerisation, CI/CD, cloud deployment and monitoring.
 
-Project status: Core engineering implementation completed. API deployed and accessible online. This is a portfolio demonstration, not a production-ready banking control.
+Status: Core implementation completed. API deployed and accessible online. This is an engineering portfolio demonstration, not a production-ready banking control.
 
-Live Application
+Live Demo
 
 Resource	Link
-API Health Check	Check API Status
-Interactive API Documentation	Explore Swagger UI
-Prometheus Metrics	View Monitoring Metrics
-GitHub Actions	CI/CD Workflows
+API Health Check	Open Health Endpoint
+Interactive API Documentation	Explore API with Swagger
+Prometheus Metrics	View Live Metrics
+GitHub Actions	View CI/CD Workflows
+Model Release	Download Model Artifact
 
 Model Performance
 
-The LightGBM model was evaluated using a chronological 70/15/15 data split.
+The selected LightGBM model was evaluated using a chronological 70/15/15 data split. The following results were obtained on the held-out test period.
 
-Metric	Held-out Result
+Evaluation Metric	Result
 PR-AUC (Average Precision)	0.5856
 ROC-AUC	0.9138
 Precision	34.13%
 Recall	67.69%
 Flagged Transaction Rate	6.90%
 
-The evaluation reflects an imbalanced fraud detection problem. The decision thresholds and illustrative cost assumptions require further business validation before operational use.
+Precision and recall are reported at the selected review threshold. These results reflect an imbalanced fraud detection problem. Decision thresholds and illustrative cost assumptions require business validation before operational use.
 
 System Architecture
 
+flowchart TD
+    A[IEEE-CIS Transaction and Identity Data] --> B[Data Preprocessing]
+    B --> C[LightGBM Model]
+    C --> D[SHAP Explanations]
+    C --> E[Decision Engine]
+    E --> F[Approve / Review / Block]
+    F --> G[FastAPI Prediction Service]
+    G --> H[Render Deployment]
+    G --> I[Prometheus Metrics]
+    J[GitHub Repository] --> K[GitHub Actions CI]
+    K --> H
+
+Engineering Workflow
+
 1. Data Processing: Reusable preprocessing pipeline for transaction and identity features.
-2. Model Training: LightGBM classifier trained on the IEEE-CIS dataset.
+2. Model Development: Comparison of candidate models and selection of LightGBM.
 3. Explainability: SHAP-based feature contribution explanations.
-4. Decision Engine: Assigns approve, review or block decisions using configurable thresholds.
-5. API Serving: FastAPI exposes health and prediction endpoints.
-6. Containerisation: Docker packages the application and retrieves the trained model artifact.
-7. CI/CD: GitHub Actions runs automated tests; Render deploys after successful CI checks.
-8. Monitoring: Prometheus metrics expose request counts, latency and prediction decision counts.
+4. Decision Engine: Configurable thresholds for approve, review and block decisions.
+5. API Development: FastAPI endpoints for health checks and transaction predictions.
+6. Containerisation: Docker configuration for reproducible application deployment.
+7. Automated Testing: API tests executed through GitHub Actions.
+8. CI/CD: Render deployment configured to follow successful CI checks.
+9. Monitoring: Prometheus-compatible metrics for request volume, latency and prediction decisions.
 
 Technology Stack
 
-* Python
-* Pandas and NumPy
-* Scikit-learn
-* LightGBM
-* SHAP
-* FastAPI
-* Streamlit
-* Pydantic
-* Prometheus Client
-* Docker
-* GitHub Actions
-* Render
+* Language: Python
+* Data Processing: Pandas, NumPy
+* Machine Learning: Scikit-learn, LightGBM
+* Explainable AI: SHAP
+* API: FastAPI, Pydantic
+* Dashboard: Streamlit
+* Monitoring: Prometheus Client
+* Containerisation: Docker
+* CI/CD: GitHub Actions
+* Cloud Deployment: Render
 
 API Usage
 
-The prediction endpoint accepts transaction information and returns a fraud probability, decision and explanatory feature contributions.
+The prediction service exposes:
 
-Endpoint: POST /predict
+* GET /health — application and model health information.
+* POST /predict — transaction fraud scoring and decision.
+* GET /metrics — Prometheus-compatible application metrics.
 
 Example request:
 
@@ -70,7 +86,7 @@ Example request:
   "P_emaildomain": "gmail.com"
 }
 
-Example response structure:
+Example response structure (illustrative):
 
 {
   "fraud_probability": 0.15,
@@ -78,46 +94,75 @@ Example response structure:
   "top_reasons": []
 }
 
-The values above illustrate the response structure; actual predictions depend on the submitted transaction.
+Actual predictions and explanation values depend on the submitted transaction.
+
+Try the live service through the interactive API documentation.
 
 Monitoring
 
-The application exposes a Prometheus-compatible /metrics endpoint.
+The API exposes a Prometheus-compatible /metrics endpoint.
 
 Tracked metrics include:
 
-* fraud_api_requests_total — request counts by method, endpoint and HTTP status.
-* fraud_api_request_duration_seconds — request latency histogram.
-* fraud_predictions_total — prediction counts by decision.
+Metric	Purpose
+fraud_api_requests_total	Counts requests by method, endpoint and HTTP status
+fraud_api_request_duration_seconds	Tracks request processing latency
+fraud_predictions_total	Counts predictions by decision
 
-Metrics are currently held in application memory and may reset when the service restarts. External historical monitoring has not been configured.
+The metrics endpoint has been tested against the live deployment, including successful prediction requests.
+
+Monitoring limitation: Metrics are currently held in application memory and can reset when the service restarts. An external Prometheus or Grafana historical monitoring service has not been configured.
 
 Continuous Integration and Deployment
 
-GitHub Actions and Render provide the deployment workflow.
+The project uses GitHub Actions and Render.
 
-* Automated dependency installation.
-* Retrieval of the trained model artifact.
-* Automated API testing.
-* Deployment after CI checks pass.
+The automated workflow includes:
 
-Project Components
+* Dependency installation.
+* Trained model artifact retrieval.
+* Automated API test execution.
+* Deployment after successful CI checks.
 
-* app.py — FastAPI application and monitoring endpoints.
-* features.py — preprocessing, model scoring and decision logic.
-* dashboard.py — Streamlit dashboard source.
-* test_api.py — API test suite.
-* Dockerfile — container build configuration.
-* requirements.txt — Python dependencies.
-* model_manifest.json — model artifact metadata.
-* examples.json — synthetic example requests.
+View GitHub Actions
 
-The trained model is distributed through the GitHub Release rather than committed as a large binary in the source tree.
+Repository Structure
 
-Running Locally
+File	Description
+app.py	FastAPI application, prediction and monitoring endpoints
+features.py	Preprocessing, scoring and decision logic
+dashboard.py	Streamlit dashboard application
+test_api.py	Automated API tests
+Dockerfile	Container build instructions
+requirements.txt	Python dependencies
+model_manifest.json	Model artifact metadata
+examples.json	Synthetic example requests
+.github/workflows/ci.yml	GitHub Actions CI workflow
+
+The trained model is distributed through the GitHub Release, rather than committed as a large binary in the source tree.
+
+Run Locally
+
+Clone the repository:
+
+git clone https://github.com/fareed-ai-ml-guy/intelligent-fraud-detection-system.git
+cd intelligent-fraud-detection-system
+
+Install dependencies:
 
 pip install -r requirements.txt
+
+Download the trained model artifact:
+
+mkdir -p artifacts
+curl -fL "https://github.com/fareed-ai-ml-guy/intelligent-fraud-detection-system/releases/download/v1.0.0/model.joblib" -o artifacts/model.joblib
+
+Run the automated tests:
+
 pytest -q
+
+Start the API:
+
 uvicorn app:app --reload
 
 Open http://127.0.0.1:8000/docs to explore the API.
@@ -128,12 +173,12 @@ streamlit run dashboard.py
 
 Limitations and Responsible Use
 
-* Minimal transaction inputs may provide less informative predictions than complete records.
+* Sparse transaction requests may provide less informative predictions than complete records.
 * SHAP explanations describe model behaviour; they do not establish the cause of fraud.
-* The API currently has no authentication, authorisation or rate limiting.
+* The API does not currently implement authentication, authorisation or rate limiting.
 * Decision thresholds require validation against real operational costs and business requirements.
-* Production adoption would require feature consistency, data drift monitoring, security controls and delayed-label evaluation.
-* This system is an educational and engineering demonstration, not a replacement for financial institution fraud controls.
+* Production adoption would require secure feature pipelines, data drift monitoring, security controls and delayed-label evaluation.
+* This project is an educational and engineering demonstration, not a replacement for financial institution fraud controls.
 
 Author
 
@@ -141,7 +186,10 @@ Hassan Farid
 
 Data Science | Machine Learning | Artificial Intelligence
 
-GitHub · Kaggle · LinkedIn
+* GitHub
+* Kaggle
+* LinkedIn
+* Portfolio
 
 ⸻
 
